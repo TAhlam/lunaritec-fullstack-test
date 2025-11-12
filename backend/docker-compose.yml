@@ -1,0 +1,19 @@
+version: '3.8' # specifie la version de la syntaxe Docker Compose utiliee.
+
+services:
+  web: # 'web' est le nom de service pr le backend Django
+    build: . # Indique a docker compose de construire l'image docker a partir du Dockerfile
+             # qui se trouve dans le répertoire actuel
+    command: python manage.py runserver 0.0.0.0:8000 # la commande par défaut pour démarrer notre serveur Django
+                                                     # a l'intérieur du conteneur.
+    volumes:
+      - .:/app # Ceci est un "montage de volume". Il synchronise le dossier local 'backend' 
+               # avec le répertoire '/app' à l'intérieur du conteneur
+               # Utilité : Pendant le dev si vs modifiez le code localement
+    ports:
+      - "8000:8000"
+                   # Permet navigateur et  frontend React d'accéder au backend Dockerisé
+                   # via 'http://localhost:8000'.
+    environment:
+      - DEBUG=1 # Définit la variable d'environnement DEBUG à 1 (True) à l'intérieur du conteneur
+
